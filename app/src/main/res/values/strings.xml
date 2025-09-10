@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Lab23</string>
+    <string name="search_hint">Введите название репозитория</string>
+    <string name="name_label">Название проекта:</string>
+    <string name="author_label">Автор проекта:</string>
+    <string name="lang_label">Язык программирования:</string>
+</resources>
