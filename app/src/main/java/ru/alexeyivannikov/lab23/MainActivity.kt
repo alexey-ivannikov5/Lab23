@@ -1,21 +1,15 @@
 package ru.alexeyivannikov.lab23
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.EditorInfo
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.widget.doAfterTextChanged
-import androidx.lifecycle.ViewModelProvider
-import ru.alexeyivannikov.lab23.databinding.ActivityMainBinding
 import androidx.core.net.toUri
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import ru.alexeyivannikov.lab23.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
@@ -54,25 +48,25 @@ class MainActivity : AppCompatActivity() {
         binding.rvContacts.adapter = adapter
 
         binding.etSearchRepos.setOnEditorActionListener { v, actionId, event ->
+            binding.progressBar.visibility = View.VISIBLE
             if (actionId == EditorInfo.IME_ACTION_DONE) {
+
                 val searchString = binding.etSearchRepos.text.toString()
                 if (searchString.isEmpty()) {
                     adapter.submitList(listOf())
                 } else {
                     lifecycleScope.launch {
-                        binding.progressBar.visibility = View.VISIBLE
-                        delay(1500)
                         if (binding.etSearchRepos.text.toString() == searchString) {
                             viewModel.search(searchString)
                         }
-                        binding.progressBar.visibility = View.INVISIBLE
                     }
                 }
+                binding.progressBar.visibility = View.INVISIBLE
                 true
             } else {
+                binding.progressBar.visibility = View.INVISIBLE
                 false
             }
-
         }
     }
 
